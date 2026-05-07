@@ -1,19 +1,17 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import LogoSVG from './svg/LogoSVG';
 
 const Header = ({}: {}) => {
-  const handleBrandClick = () => {
-    const navigate = useNavigate();
-    navigate('');
-  };
-
   return (
-    <nav className='px-10 py-5 bg-slate-200 flex w-full justify-center md:justify-start items-center'>
+    <nav className='px-6 py-4 bg-zinc-900 border-b border-zinc-800 flex w-full items-center sticky top-0 z-50 shadow-xl shadow-black/20'>
       <Link
         to='/'
-        className='outline-none text-xl text-gray-800 font-bold'
-        onClick={handleBrandClick}
+        className='flex items-center gap-x-2.5 group'
       >
-        Anime Episode Tracker
+        <LogoSVG />
+        <span className='text-lg font-bold text-violet-400 group-hover:text-violet-300 transition-colors tracking-wide'>
+          AniTrack
+        </span>
       </Link>
     </nav>
   );

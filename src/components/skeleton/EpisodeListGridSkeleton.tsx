@@ -1,11 +1,11 @@
 const EpisodeListGridSkeleton = () => {
   return (
-    <div className='grid grid-cols-8 md:grid-cols-20 gap-1'>
+    <div className='grid grid-cols-8 md:grid-cols-20 gap-1.5'>
       {Array(100)
         .fill(null)
         .map((_, index) => (
           <div
-            className='border border-blue-300 animate-pulse bg-slate-700 shadow rounded-md w-10 h-10'
+            className='bg-zinc-800 animate-pulse rounded-md aspect-square'
             key={index}
           ></div>
         ))}

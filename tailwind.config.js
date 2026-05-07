@@ -5,6 +5,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['Inter', 'sans-serif'],
         roboto: ['Roboto', 'sans-serif']
       },
       gridTemplateColumns: {

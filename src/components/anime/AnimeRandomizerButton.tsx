@@ -16,7 +16,7 @@ const AnimeRandomizerButton = () => {
   return (
     <button
       title='Get Random Anime'
-      className='outline-none'
+      className='p-1.5 rounded-lg text-zinc-400 hover:text-violet-400 hover:bg-zinc-800 transition-all'
       onClick={handleRandomBtnClick}
     >
       <DiceSVG />

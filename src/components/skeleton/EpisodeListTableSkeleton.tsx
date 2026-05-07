@@ -1,17 +1,18 @@
 const EpisodeListTableSkeleton = () => {
   return (
-    <div className='border border-blue-300 w-fit p-1'>
-      {Array(101)
+    <div className='rounded-xl border border-zinc-800 overflow-hidden'>
+      <div className='bg-zinc-800 h-10'></div>
+      {Array(20)
         .fill(null)
         .map((_, index) => (
           <div
-            className='flex gap-x-1 animate-pulse shadow w-fit'
+            className='flex gap-x-2 px-3 py-2.5 border-t border-zinc-800 animate-pulse bg-zinc-900'
             key={index}
           >
-            <div className='border border-blue-300 w-12 md:w-14 h-6 bg-slate-700'></div>
-            <div className='border border-blue-300 w-48 md:w-[32rem] h-6 bg-slate-700'></div>
-            <div className='border border-blue-300 w-16 md:w-[7.5rem] h-6 bg-slate-700'></div>
-            <div className='border border-blue-300 w-8 md:w-10 h-6 bg-slate-700'></div>
+            <div className='bg-zinc-800 w-8 h-4 rounded shrink-0'></div>
+            <div className='bg-zinc-800 flex-1 h-4 rounded'></div>
+            <div className='bg-zinc-800 w-24 h-4 rounded shrink-0'></div>
+            <div className='bg-zinc-800 w-10 h-4 rounded shrink-0'></div>
           </div>
         ))}
     </div>

@@ -65,59 +65,71 @@ const EpisodeList = ({ malId, status }: { malId: string; status: string }) => {
     setCurrentPage(totalPage);
   };
 
+  const paginationBtn =
+    'px-3 py-1.5 text-xs bg-zinc-800 hover:bg-zinc-700 text-slate-300 rounded-lg transition-colors border border-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed';
+
   return (
-    <div className='flex flex-col gap-y-4 p-2'>
-      <div className='flex gap-x-1 border border-gray-600 rounded shadow-md p-1 w-fit'>
-        <button
-          onClick={handleGridViewBtnClick}
-          className='cursor-pointer'
-          title='Grid View'
-        >
-          <GridViewSVG />
-        </button>
-
-        <button
-          onClick={handleTableViewBtnClick}
-          className='cursor-pointer'
-          title='Table View'
-        >
-          <TableViewSVG />
-        </button>
-      </div>
-
-      {episodeList && episodeList.data?.length > 0 && (
-        <div className='flex gap-x-5 items-center justify-center md:justify-start'>
+    <div className='flex flex-col gap-y-4'>
+      <div className='flex items-center justify-between flex-wrap gap-y-2'>
+        <div className='flex gap-x-1 bg-zinc-900 border border-zinc-800 rounded-lg p-1'>
           <button
-            className='bg-blue-300 rounded-md p-2'
-            onClick={handlePaginationFirstBtnClick}
+            onClick={handleGridViewBtnClick}
+            title='Grid View'
+            className={`p-1.5 rounded-md transition-all ${
+              displayMode === 'grid'
+                ? 'bg-violet-600 text-white'
+                : 'text-zinc-500 hover:text-slate-200'
+            }`}
           >
-            First
+            <GridViewSVG />
           </button>
           <button
-            className='disabled:bg-blue-100 bg-blue-300 rounded-md p-2'
-            onClick={handlePaginationPrevBtnClick}
-            disabled={currentPage === 1}
+            onClick={handleTableViewBtnClick}
+            title='Table View'
+            className={`p-1.5 rounded-md transition-all ${
+              displayMode === 'table'
+                ? 'bg-violet-600 text-white'
+                : 'text-zinc-500 hover:text-slate-200'
+            }`}
           >
-            Prev
-          </button>
-          <p className='border border-blue-300 rounded-md px-4 py-2'>
-            {currentPage}/{totalPage}
-          </p>
-          <button
-            className='disabled:bg-blue-100 bg-blue-300 rounded-md p-2'
-            onClick={handlePaginationNextBtnClick}
-            disabled={currentPage === totalPage}
-          >
-            Next
-          </button>
-          <button
-            className='bg-blue-300 rounded-md p-2'
-            onClick={handlePaginationLastBtnClick}
-          >
-            Last
+            <TableViewSVG />
           </button>
         </div>
-      )}
+
+        {episodeList && episodeList.data?.length > 0 && (
+          <div className='flex gap-x-2 items-center'>
+            <button
+              className={paginationBtn}
+              onClick={handlePaginationFirstBtnClick}
+            >
+              First
+            </button>
+            <button
+              className={paginationBtn}
+              onClick={handlePaginationPrevBtnClick}
+              disabled={currentPage === 1}
+            >
+              Prev
+            </button>
+            <span className='text-xs text-zinc-500 tabular-nums'>
+              {currentPage}/{totalPage}
+            </span>
+            <button
+              className={paginationBtn}
+              onClick={handlePaginationNextBtnClick}
+              disabled={currentPage === totalPage}
+            >
+              Next
+            </button>
+            <button
+              className={paginationBtn}
+              onClick={handlePaginationLastBtnClick}
+            >
+              Last
+            </button>
+          </div>
+        )}
+      </div>
 
       {episodeList && episodeList.data?.length > 0 ? (
         displayMode === 'grid' ? (
@@ -135,9 +147,11 @@ const EpisodeList = ({ malId, status }: { malId: string; status: string }) => {
           ))
         )
       ) : status?.toLowerCase() === 'not yet aired' ? (
-        'Anime Still Has Not Aired Yet'
+        <p className='text-zinc-500 text-sm'>This anime has not aired yet.</p>
       ) : (
-        'No Episode Found Because This Anime Only Has One Episode'
+        <p className='text-zinc-500 text-sm'>
+          No episode list — this anime only has one episode.
+        </p>
       )}
     </div>
   );
